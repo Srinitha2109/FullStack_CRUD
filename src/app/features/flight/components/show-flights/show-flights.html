@@ -1,0 +1,27 @@
+<div class="show-flights-page">
+  <div class="page-header">
+    <h2>All Available Flights</h2>
+  </div>
+
+  @if(flights$ | async; as flights){
+  <div class="flights-grid">
+    @for(flight of flights; track flight.flightId){
+    <div class="flight-card">
+      <h3 class="flight-route">{{flight.source}} &rarr; {{flight.destination}}</h3>
+      <div class="flight-info">
+        <div class="info-item">
+          <strong>Time:</strong> {{flight.departureTime}}
+        </div>
+        <div class="info-item">
+          <strong>Date:</strong> {{flight.departureDate | date:'fullDate'}}
+        </div>
+      </div>
+      <div class="card-actions">
+        <app-remove-flight [flightId]="flight.flightId"></app-remove-flight>
+        <button class="btn-update" (click)="editFlight(flight.flightId)">Update</button>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

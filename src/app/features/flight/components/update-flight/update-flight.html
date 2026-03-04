@@ -1,0 +1,28 @@
+<div class="update-flight-page">
+  <div class="form-card">
+    <h2>Update Flight Details</h2>
+    <div class="flight-form">
+      <div class="form-group">
+        <label>Flight ID (Read-only)</label>
+        <input type="number" [(ngModel)]="flight.flightId" disabled>
+      </div>
+      <div class="form-group">
+        <label>Source City</label>
+        <input type="text" placeholder="Enter Source" [(ngModel)]="flight.source">
+      </div>
+      <div class="form-group">
+        <label>Destination City</label>
+        <input type="text" placeholder="Enter Destination" [(ngModel)]="flight.destination">
+      </div>
+      <div class="form-group">
+        <label>Departure Date</label>
+        <input type="date" [(ngModel)]="flight.departureDate">
+      </div>
+      <div class="form-group">
+        <label>Departure Time</label>
+        <input type="time" [(ngModel)]="flight.departureTime">
+      </div>
+      <button class="btn-submit" (click)="updateFlight()">Save Changes</button>
+    </div>
+  </div>
+</div>

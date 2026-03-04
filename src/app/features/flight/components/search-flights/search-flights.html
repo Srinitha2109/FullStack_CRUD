@@ -1,0 +1,47 @@
+<div class="search-page">
+  <div class="search-card">
+    <h2>Search Flights</h2>
+    <div class="search-form">
+      <div class="input-group">
+        <label for="source">From</label>
+        <input type="text" id="source" placeholder="Source City" [(ngModel)]="source">
+      </div>
+      <div class="input-group">
+        <label for="destination">To</label>
+        <input type="text" id="destination" placeholder="Destination City" [(ngModel)]="destination">
+      </div>
+      <button class="btn-primary search-btn" (click)="onSearch()">Search Flights</button>
+    </div>
+  </div>
+
+  <div class="results-section">
+    @if (isSearching) {
+    <div class="no-results">
+      <p>Searching for flights...</p>
+    </div>
+    } @else if (flights) {
+    @if (flights.length > 0) {
+    <h3>Available Flights ({{flights.length}})</h3>
+    <div class="flight-results">
+      @for (flight of flights; track trackByFlight($index, flight)) {
+      <div class="flight-card">
+        <div class="flight-info">
+          <h4>{{flight.source}} &rarr; {{flight.destination}}</h4>
+          <p>Departure: <strong>{{flight.departureTime}}</strong></p>
+        </div>
+        <div class="flight-details">
+          <span class="flight-date">{{flight.departureDate | date:'mediumDate'}}</span>
+        </div>
+      </div>
+      }
+    </div>
+    } @else if (source && destination) {
+    <div class="no-results">
+      <p>No flights found for "{{source}}" &rarr; "{{destination}}". Try
+        another route.</p>
+    </div>
+    }
+    }
+  </div>
+
+</div>

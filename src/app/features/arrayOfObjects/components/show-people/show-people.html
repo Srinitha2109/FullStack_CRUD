@@ -1,0 +1,6 @@
+@for(person of getPeople(); track person.id) {
+  <h2>{{person.name}} : {{person.age}}  <button (click)="removePeople(person.id)">Remove</button> 
+    <button (click)="editPerson(person.id)">Edit</button> 
+ </h2>
+  <!-- <app-remove-people [id]="$index"></app-remove-people> -->
+}
